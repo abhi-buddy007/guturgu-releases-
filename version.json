@@ -1,0 +1,5 @@
+{
+  "version": "1.0.61",
+  "notes": "Media3 ExoPlayer hardware decoding, LibVLC fallback, Auto 1080p server optimizer, and improved player touch/double-tap controls.",
+  "forced": false
+}
