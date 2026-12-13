@@ -1,0 +1,9 @@
+{
+  "versionCode": 67,
+  "versionName": "1.0.67",
+  "version": "1.0.67",
+  "apkUrl": "https://github.com/abhi-buddy007/guturgu-releases-/releases/download/latest/guturgu-v1.0.67.apk",
+  "changelog": "1. Fixed Files tab layout glitch.\n2. Fixed bottom nav safe-area overlap.\n3. In-app auto-updater with DownloadManager & Play Protect guide.",
+  "notes": "1. Fixed Files tab layout glitch.\n2. Fixed bottom nav safe-area overlap.\n3. In-app auto-updater with DownloadManager & Play Protect guide.",
+  "forced": false
+}
