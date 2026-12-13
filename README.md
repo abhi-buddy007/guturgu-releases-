@@ -2,9 +2,9 @@
 
 ![Latest Release](https://img.shields.io/badge/version-v1.0.67-7C3AED?style=for-the-badge)
 ![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20Android%20TV%20%7C%20Linux%20%7C%20Windows-10B981?style=for-the-badge)
-![Offline](https://img.shields.io/badge/Mode-100%25%20Offline%20Wi--Fi-3B82F6?style=for-the-badge)
+![Wi-Fi / Hotspot](https://img.shields.io/badge/Network-Wi--Fi%20%2F%20Hotspot%20(No%20Internet%20Data)-3B82F6?style=for-the-badge)
 
-**GuturGu** is a fast, privacy-first **offline media streaming, Wi-Fi file sharing, and utility suite** for Android Phones, Android TV, Linux, and Windows — built to work on your local Wi-Fi or Hotspot with **zero internet required**.
+**GuturGu** lets you turn one device into a **local server** over **Wi-Fi or Hotspot**, so you can easily watch its videos, view photos, and share files on any other phone, Android TV, or PC — **without using any internet data**. (Wi-Fi or Hotspot is only used to connect devices together.)
 
 > **Official Website:** https://guturguapp.blogspot.com/p/app.html  
 > **Latest Release:** [Download GuturGu v1.0.67 APK](https://github.com/abhi-buddy007/guturgu-releases-/releases/download/latest/guturgu-v1.0.67.apk)
@@ -21,10 +21,18 @@
 
 ---
 
+## How It Works
+
+1. **Start Server (Host Device):** Open GuturGu on the device that has your movies, photos, or files and start the server.
+2. **Connect via Wi-Fi or Hotspot:** Connect your other phone or Android TV to the same Wi-Fi or Hotspot (zero internet data is consumed while streaming or transferring).
+3. **Stream & Share Easily:** Scan the QR code or auto-discover on the local network to browse, stream HD videos, view photos, and download files directly from the server device.
+
+---
+
 ## Key Features
 
-- **Local Wi-Fi Media Streaming & File Sharing**
-  - Host a local HTTP/streaming server directly from your Android phone or PC (`Host Mode`) and stream HD videos, music, photos, and documents to any nearby phone or Android TV (`Client Mode`).
+- **Local Wi-Fi / Hotspot Server Streaming & Sharing**
+  - Host a local media & file server directly from your Android phone or PC (`Host Mode`) and stream HD videos, music, photos, and documents to any nearby phone or Android TV (`Client Mode`).
   - Instant **QR Code** & **UDP auto-discovery** with PIN-protected session access.
 - **Google Photos-Style Gallery & Built-in Players**
   - Smooth mosaic gallery with fast date scrubber, pinch-to-zoom `PhotoView`, swipe-to-dismiss, and multi-select batch actions (Share, Delete, Move to Private).
