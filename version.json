@@ -1,9 +1,9 @@
 {
-  "versionCode": 67,
-  "versionName": "1.0.67",
-  "version": "1.0.67",
-  "apkUrl": "https://github.com/abhi-buddy007/guturgu-releases-/releases/download/latest/guturgu-v1.0.67.apk",
-  "changelog": "1. Fixed Files tab layout glitch.\n2. Fixed bottom nav safe-area overlap.\n3. In-app auto-updater with DownloadManager & Play Protect guide.",
-  "notes": "1. Fixed Files tab layout glitch.\n2. Fixed bottom nav safe-area overlap.\n3. In-app auto-updater with DownloadManager & Play Protect guide.",
+  "versionCode": 68,
+  "versionName": "1.0.68",
+  "version": "1.0.68",
+  "apkUrl": "https://github.com/abhi-buddy007/guturgu-releases-/releases/download/latest/guturgu-v1.0.68.apk",
+  "changelog": "1. Fixed Files tab Private Space export (preserves filename, extension & thumbnail).\n2. Enforced strict 10-device server limit with clear 'Server Full' dialog.\n3. Improved VideoOptimizer cache identity, retry & async metadata probing.\n4. Fixed oversized PDF page memory cap and SAF scan 3000-item limit.",
+  "notes": "1. Fixed Files tab Private Space export (preserves filename, extension & thumbnail).\n2. Enforced strict 10-device server limit with clear 'Server Full' dialog.\n3. Improved VideoOptimizer cache identity, retry & async metadata probing.\n4. Fixed oversized PDF page memory cap and SAF scan 3000-item limit.",
   "forced": false
 }
