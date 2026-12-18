@@ -3,7 +3,7 @@
   "versionName": "1.0.68",
   "version": "1.0.68",
   "apkUrl": "https://github.com/abhi-buddy007/guturgu-releases-/releases/download/latest/guturgu-v1.0.68.apk",
-  "changelog": "1. Fixed Files tab Private Space export (preserves filename, extension & thumbnail).\n2. Enforced strict 10-device server limit with clear 'Server Full' dialog.\n3. Improved VideoOptimizer cache identity, retry & async metadata probing.\n4. Fixed oversized PDF page memory cap and SAF scan 3000-item limit.",
-  "notes": "1. Fixed Files tab Private Space export (preserves filename, extension & thumbnail).\n2. Enforced strict 10-device server limit with clear 'Server Full' dialog.\n3. Improved VideoOptimizer cache identity, retry & async metadata probing.\n4. Fixed oversized PDF page memory cap and SAF scan 3000-item limit.",
+  "changelog": "1. Fixed Files workspace folder Rename & Delete and Back button parent navigation.\n2. Fixed Files tab Private Space export (preserves filename, extension & thumbnail).\n3. Enforced strict 10-device server limit with clear 'Server Full' dialog.\n4. Improved VideoOptimizer, PDF memory cap & SAF scan 3000-item limit.",
+  "notes": "1. Fixed Files workspace folder Rename & Delete and Back button parent navigation.\n2. Fixed Files tab Private Space export (preserves filename, extension & thumbnail).\n3. Enforced strict 10-device server limit with clear 'Server Full' dialog.\n4. Improved VideoOptimizer, PDF memory cap & SAF scan 3000-item limit.",
   "forced": false
 }
