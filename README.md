@@ -24,6 +24,16 @@ Stream videos, photos, and files directly over your local Wi-Fi / hotspot with *
 
 Pre-built APK releases are published in the [Releases](https://github.com/abhi-buddy007/guturgu-releases-/releases) section of this repository.
 
+### Auto-Update with Obtainium
+Get automatic updates directly from GitHub Releases using [Obtainium](https://obtainium.imranr.dev/):
+
+1. Install **Obtainium** on your Android phone or TV.
+2. Tap **Add App** and paste:
+   ```text
+   https://github.com/abhi-buddy007/guturgu-releases-
+   ```
+3. Or use the direct link: [Add to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/abhi-buddy007/guturgu-releases-)
+
 ---
 
 ## Building from Source

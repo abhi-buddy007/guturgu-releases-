@@ -1,0 +1,10 @@
+Gutur Gu is an open-source, offline-first local media hub, gallery, file manager, and LAN streaming app for Android phones, Android TV / Fire TV, and PC.
+
+Features:
+* Host & Client mode over local Wi-Fi or hotspot (no internet required, PIN-protected, up to 10 devices).
+* Android TV / Fire TV OTT-style interface with D-pad navigation, focus rings, Overscan adjustment, Continue Watching, and +10s/-10s seeking.
+* Universal video playback powered by AndroidX Media3 (ExoPlayer) + NextLib FFmpeg decoders (10-bit HEVC/x265, MKV, MP4, AC3/EAC3/DTS/TrueHD, AV1) with chained SeekHead MKV seeking support.
+* Smart Buffer for smoother playback over weaker 2.4 GHz Wi-Fi networks.
+* Fast MediaStore gallery, custom Files workspace, and .nomedia-based Private Space.
+* QuickShare local Wi-Fi file sharing plus built-in Image Editor, Compress/Resize/Convert, PDF, ZIP, and Office tools.
+* No MANAGE_EXTERNAL_STORAGE permission required.
