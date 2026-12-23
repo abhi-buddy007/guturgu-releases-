@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="52dp"
+    android:height="52dp"
+    android:viewportWidth="52"
+    android:viewportHeight="52">
+    <!-- Folder Back -->
+    <path
+        android:fillColor="#EA580C"
+        android:pathData="M8,13 C8,10.8 9.8,9 12,9 L20,9 L24,13 L40,13 C42.2,13 44,14.8 44,17 L44,21 L8,21 Z" />
+    <!-- Folder Front -->
+    <path
+        android:fillColor="#FF6B2C"
+        android:pathData="M6,17 C6,15.3 7.3,14 9,14 L43,14 C44.7,14 46,15.3 46,17 L44,39 C44,41.2 42.2,43 40,43 L12,43 C9.8,43 8,41.2 8,39 Z" />
+    <!-- Share Network Nodes -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:pathData="M21,29 L31,24 M21,29 L31,34" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M21,26 A3,3 0 1,1 20.99,26 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M31,21 A3,3 0 1,1 30.99,21 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M31,31 A3,3 0 1,1 30.99,31 Z" />
+</vector>

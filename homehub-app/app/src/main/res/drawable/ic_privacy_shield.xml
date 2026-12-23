@@ -1,0 +1,30 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Premium Sapphire Shield (Transparent Background) -->
+    <path
+        android:fillColor="#2563EB"
+        android:pathData="M12,1.6 L3.6,5.3 C3.2,5.5 3.0,5.9 3.0,6.3 L3.0,11.6 C3.0,16.9 6.8,21.5 11.7,22.8 C11.9,22.85 12.1,22.85 12.3,22.8 C17.2,21.5 21.0,16.9 21.0,11.6 L21.0,6.3 C21.0,5.9 20.8,5.5 20.4,5.3 L12,1.6 Z" />
+    <!-- Inner Shield Highlight -->
+    <path
+        android:fillColor="#3B82F6"
+        android:pathData="M12,2.4 L4.3,5.8 C4.0,6.0 3.8,6.3 3.8,6.7 L3.8,11.6 C3.8,16.3 7.2,20.5 11.7,21.8 C11.9,21.85 12.1,21.85 12.3,21.8 C16.8,20.5 20.2,16.3 20.2,11.6 L20.2,6.7 C20.2,6.3 20.0,6.0 19.7,5.8 L12,2.4 Z" />
+    <!-- Padlock Shackle -->
+    <path
+        android:fillColor="#F1F5F9"
+        android:pathData="M8.7,10.6 L8.7,8.4 C8.7,6.5 10.2,5.0 12.0,5.0 C13.8,5.0 15.3,6.5 15.3,8.4 L15.3,10.6 L13.8,10.6 L13.8,8.4 C13.8,7.3 13.0,6.5 12.0,6.5 C11.0,6.5 10.2,7.3 10.2,8.4 L10.2,10.6 Z" />
+    <!-- Padlock Gold Body -->
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M8.1,10.3 L15.9,10.3 C16.5,10.3 17.0,10.8 17.0,11.4 L17.0,16.7 C17.0,17.3 16.5,17.8 15.9,17.8 L8.1,17.8 C7.5,17.8 7.0,17.3 7.0,16.7 L7.0,11.4 C7.0,10.8 7.5,10.3 8.1,10.3 Z" />
+    <!-- Top Gold Highlight -->
+    <path
+        android:fillColor="#FBBF24"
+        android:pathData="M8.1,10.3 L15.9,10.3 C16.4,10.3 16.8,10.7 16.9,11.2 L16.9,16.2 C16.9,16.7 16.4,17.1 15.9,17.1 L8.1,17.1 C7.6,17.1 7.1,16.7 7.1,16.2 L7.1,11.2 C7.1,10.7 7.6,10.3 8.1,10.3 Z" />
+    <!-- Keyhole -->
+    <path
+        android:fillColor="#78350F"
+        android:pathData="M12.0,12.0 C11.3,12.0 10.8,12.5 10.8,13.2 C10.8,13.6 11.0,14.0 11.3,14.2 L10.9,16.0 L13.1,16.0 L12.7,14.2 C13.0,14.0 13.2,13.6 13.2,13.2 C13.2,12.5 12.7,12.0 12.0,12.0 Z" />
+</vector>

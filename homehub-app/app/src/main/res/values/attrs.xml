@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="modePrimary" format="color" />
+    <attr name="modePrimaryLight" format="color" />
+    <attr name="modePrimarySoftBg" format="color" />
+    <attr name="modePrimarySoftStroke" format="color" />
+    <attr name="modeOnPrimary" format="color" />
+</resources>

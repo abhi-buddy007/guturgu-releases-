@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="16dp"
+    android:paddingTop="16dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="8dp">
+
+    <TextView
+        android:id="@+id/tvDateHeader"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:focusable="false"
+        android:fontFamily="sans-serif-medium"
+        android:gravity="start|center_vertical"
+        android:text="Today"
+        android:textColor="@color/text_main"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+
+    <ImageView
+        android:id="@+id/ivDateSelectCheck"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        android:background="@drawable/bg_selection_check_off"
+        android:contentDescription="Select date group"
+        android:padding="4dp"
+        android:visibility="gone" />
+
+</LinearLayout>

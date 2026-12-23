@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/card_bg"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <!-- User / Connection Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingBottom="16dp">
+
+        <ImageView
+            android:id="@+id/ivMenuProfileAvatar"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:clickable="true"
+            android:contentDescription="@string/app_name"
+            android:focusable="true"
+            android:scaleType="centerCrop"
+            android:src="@drawable/new_logo" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/profileTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Gutur Gu"
+                android:textColor="@color/text_main"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/profileSubtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Connected"
+                android:textColor="@color/text_muted"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginBottom="10dp"
+        android:background="#26FFFFFF" />
+
+    <Button
+        android:id="@+id/menuNotifications"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:background="?attr/selectableItemBackground"
+        android:gravity="start|center_vertical"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:text="🔔  Notifications &amp; Transfers"
+        android:textAllCaps="false"
+        android:textColor="@color/text_main"
+        android:textSize="15sp" />
+
+    <Button
+        android:id="@+id/menuThemeToggle"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:background="?attr/selectableItemBackground"
+        android:gravity="start|center_vertical"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:text="☾  Switch Theme (Dark / Light)"
+        android:textAllCaps="false"
+        android:textColor="@color/text_main"
+        android:textSize="15sp" />
+
+    <Button
+        android:id="@+id/menuTransferHistory"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:background="?attr/selectableItemBackground"
+        android:drawableStart="@drawable/ic_apple_server"
+        android:drawablePadding="12dp"
+        android:gravity="start|center_vertical"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:text="Transfer History"
+        android:textAllCaps="false"
+        android:textColor="@color/text_main"
+        android:textSize="15sp" />
+
+    <Button
+        android:id="@+id/menuImageTools"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:background="?attr/selectableItemBackground"
+        android:gravity="start|center_vertical"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:text="Image Tools (Offline)"
+        android:textAllCaps="false"
+        android:textColor="@color/text_main"
+        android:textSize="15sp" />
+
+    <Button
+        android:id="@+id/menuPrivateVault"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:background="?attr/selectableItemBackground"
+        android:drawableStart="@drawable/ic_lock"
+        android:drawablePadding="12dp"
+        android:gravity="start|center_vertical"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:text="Private Vault (Encrypted)"
+        android:textAllCaps="false"
+        android:textColor="@color/text_main"
+        android:textSize="15sp" />
+
+    <Button
+        android:id="@+id/menuServerSettings"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:background="?attr/selectableItemBackground"
+        android:gravity="start|center_vertical"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:text="⚙️  Server Profiles &amp; App Settings"
+        android:textAllCaps="false"
+        android:textColor="@color/text_main"
+        android:textSize="15sp" />
+
+    <Button
+        android:id="@+id/menuCheckUpdates"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:background="?attr/selectableItemBackground"
+        android:gravity="start|center_vertical"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:text="🔄  Check for Updates"
+        android:textAllCaps="false"
+        android:textColor="@color/text_main"
+        android:textSize="15sp" />
+
+    <Button
+        android:id="@+id/menuDisconnect"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:background="?attr/selectableItemBackground"
+        android:gravity="start|center_vertical"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:text="🔌  Disconnect"
+        android:textAllCaps="false"
+        android:textColor="@color/status_red"
+        android:textSize="15sp"
+        android:visibility="gone" />
+
+</LinearLayout>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_dark">#F7FAFC</color>
+    <color name="card_bg">#FFFFFF</color>
+    <color name="card_focused">#F3EAFF</color>
+    <color name="accent_blue">#7C3AED</color>
+    <color name="accent_glow">#6419C8</color>
+    <color name="text_main">#111827</color>
+    <color name="text_muted">#667085</color>
+    <color name="settings_icon_tint">#000000</color>
+    <color name="status_green">#7C3AED</color>
+    <color name="status_red">#EF4444</color>
+    <color name="vlc_orange">#7C3AED</color>
+    <color name="border_focused">#9D6BFF</color>
+    <color name="tab_selected">#EFE5FF</color>
+    <color name="tab_unselected">#64748B</color>
+    <color name="session_card_bg">#F3EAFF</color>
+    <color name="session_card_border">#7C3AED</color>
+    <color name="progress_orange">#7C3AED</color>
+    <color name="ic_launcher_background">#FFFFFF</color>
+    <color name="splash_bg">#0D0F12</color>
+
+    <!-- Unified Purple Theme Palettes -->
+    <color name="guest_primary">#7C3AED</color>
+    <color name="guest_primary_light">#9D6BFF</color>
+    <color name="guest_soft_bg">#247C3AED</color>
+    <color name="guest_soft_stroke">#669D6BFF</color>
+
+    <color name="host_primary">#7C3AED</color>
+    <color name="host_primary_light">#9D6BFF</color>
+    <color name="host_soft_bg">#247C3AED</color>
+    <color name="host_soft_stroke">#669D6BFF</color>
+
+    <color name="client_primary">#7C3AED</color>
+    <color name="client_primary_light">#9D6BFF</color>
+    <color name="client_soft_bg">#247C3AED</color>
+    <color name="client_soft_stroke">#669D6BFF</color>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Gutur Gu</string>
+    <string name="server_connected">Connected</string>
+    <string name="server_disconnected">Disconnected (Tap to change IP)</string>
+    <string name="play_in_vlc">Play in VLC Player</string>
+    <string name="play_inbuilt">Play in Inbuilt Player</string>
+    <string name="copy_url">Copy Stream URL</string>
+    <string name="category_all">All</string>
+    <string name="category_videos">Videos</string>
+    <string name="category_photos">Photos</string>
+    <string name="category_music">Music</string>
+    <string name="category_docs">Documents</string>
+    <string name="category_apks">APKs</string>
+</resources>

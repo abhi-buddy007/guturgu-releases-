@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rootPrivateSpace"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_private_space_gradient">
+
+    <!-- 1. LOCK / PIN SETUP SCREEN -->
+    <LinearLayout
+        android:id="@+id/lockContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingHorizontal="24dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="24dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/btnLockBack"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Back"
+                android:src="@drawable/ic_private_back"
+                app:tint="#FFFFFF" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/tvForgotPin"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:padding="10dp"
+                android:text="Forgot PIN?"
+                android:textColor="#8AB4F8"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <FrameLayout
+            android:layout_width="76dp"
+            android:layout_height="76dp"
+            android:background="@drawable/pin_dot_empty"
+            android:backgroundTint="#224C8DFF">
+
+            <ImageView
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_shield_lock"
+                app:tint="#8AB4F8" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/tvPinTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Create a 4-digit PIN"
+            android:textColor="#FFFFFF"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvPinSubtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center"
+            android:text="Protect your hidden photos, videos &amp; files"
+            android:textColor="#9AA4B2"
+            android:textSize="13.5sp" />
+
+        <!-- 4 PIN Dots -->
+        <LinearLayout
+            android:id="@+id/pinDotsRow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <View
+                android:id="@+id/pinDot1"
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_marginHorizontal="10dp"
+                android:background="@drawable/pin_dot_empty" />
+
+            <View
+                android:id="@+id/pinDot2"
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_marginHorizontal="10dp"
+                android:background="@drawable/pin_dot_empty" />
+
+            <View
+                android:id="@+id/pinDot3"
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_marginHorizontal="10dp"
+                android:background="@drawable/pin_dot_empty" />
+
+            <View
+                android:id="@+id/pinDot4"
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_marginHorizontal="10dp"
+                android:background="@drawable/pin_dot_empty" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvPinError"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:minHeight="18dp"
+            android:textColor="#FF6B6B"
+            android:textSize="13sp"
+            android:visibility="invisible" />
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <!-- Numeric Keypad -->
+        <GridLayout
+            android:id="@+id/pinKeypad"
+            android:layout_width="280dp"
+            android:layout_height="wrap_content"
+            android:columnCount="3"
+            android:rowCount="4"
+            android:useDefaultMargins="false">
+
+            <Button android:id="@+id/key1" style="@style/Widget.AppCompat.Button.Borderless" android:layout_width="93dp" android:layout_height="64dp" android:text="1" android:textColor="#FFFFFF" android:textSize="24sp" />
+            <Button android:id="@+id/key2" style="@style/Widget.AppCompat.Button.Borderless" android:layout_width="93dp" android:layout_height="64dp" android:text="2" android:textColor="#FFFFFF" android:textSize="24sp" />
+            <Button android:id="@+id/key3" style="@style/Widget.AppCompat.Button.Borderless" android:layout_width="93dp" android:layout_height="64dp" android:text="3" android:textColor="#FFFFFF" android:textSize="24sp" />
+
+            <Button android:id="@+id/key4" style="@style/Widget.AppCompat.Button.Borderless" android:layout_width="93dp" android:layout_height="64dp" android:text="4" android:textColor="#FFFFFF" android:textSize="24sp" />
+            <Button android:id="@+id/key5" style="@style/Widget.AppCompat.Button.Borderless" android:layout_width="93dp" android:layout_height="64dp" android:text="5" android:textColor="#FFFFFF" android:textSize="24sp" />
+            <Button android:id="@+id/key6" style="@style/Widget.AppCompat.Button.Borderless" android:layout_width="93dp" android:layout_height="64dp" android:text="6" android:textColor="#FFFFFF" android:textSize="24sp" />
+
+            <Button android:id="@+id/key7" style="@style/Widget.AppCompat.Button.Borderless" android:layout_width="93dp" android:layout_height="64dp" android:text="7" android:textColor="#FFFFFF" android:textSize="24sp" />
+            <Button android:id="@+id/key8" style="@style/Widget.AppCompat.Button.Borderless" android:layout_width="93dp" android:layout_height="64dp" android:text="8" android:textColor="#FFFFFF" android:textSize="24sp" />
+            <Button android:id="@+id/key9" style="@style/Widget.AppCompat.Button.Borderless" android:layout_width="93dp" android:layout_height="64dp" android:text="9" android:textColor="#FFFFFF" android:textSize="24sp" />
+
+            <Button android:id="@+id/keyResetStep" style="@style/Widget.AppCompat.Button.Borderless" android:layout_width="93dp" android:layout_height="64dp" android:text="Clear" android:textAllCaps="false" android:textColor="#9AA4B2" android:textSize="14sp" />
+            <Button android:id="@+id/key0" style="@style/Widget.AppCompat.Button.Borderless" android:layout_width="93dp" android:layout_height="64dp" android:text="0" android:textColor="#FFFFFF" android:textSize="24sp" />
+            <Button android:id="@+id/keyBackspace" style="@style/Widget.AppCompat.Button.Borderless" android:layout_width="93dp" android:layout_height="64dp" android:text="⌫" android:textColor="#FFFFFF" android:textSize="22sp" />
+        </GridLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center"
+            android:text="Files in Private Space will be lost if the app is uninstalled."
+            android:textColor="#6B7485"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <!-- 2. UNLOCKED PRIVATE SPACE CONTENT -->
+    <FrameLayout
+        android:id="@+id/contentContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <!-- Top Bar -->
+            <LinearLayout
+                android:id="@+id/privateTopBar"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="12dp">
+
+                <ImageButton
+                    android:id="@+id/btnPrivateBack"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Back"
+                    android:src="@drawable/ic_private_back"
+                    app:tint="#FFFFFF" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Private Space"
+                        android:textColor="#FFFFFF"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvPrivateCount"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Hidden from Gallery &amp; Files"
+                        android:textColor="#9AA4B2"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <ImageButton
+                    android:id="@+id/btnPrivateMore"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="More options"
+                    android:src="@drawable/ic_more_vert"
+                    app:tint="#FFFFFF" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="#1AFFFFFF"
+                android:gravity="center"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="6dp"
+                android:text="Hidden via .nomedia • Files will be lost if the app is uninstalled."
+                android:textColor="#B8C2D1"
+                android:textSize="11.5sp" />
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvPrivateFiles"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:clipToPadding="false"
+                    android:padding="10dp"
+                    android:paddingBottom="88dp" />
+
+                <LinearLayout
+                    android:id="@+id/emptyPrivateView"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="32dp"
+                    android:visibility="gone">
+
+                    <ImageView
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:src="@drawable/ic_shield_lock"
+                        app:tint="#4C8DFF" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:text="No hidden files yet"
+                        android:textColor="#FFFFFF"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:gravity="center"
+                        android:text="Tap + Add Files below to hide photos, videos or documents here."
+                        android:textColor="#9AA4B2"
+                        android:textSize="13.5sp" />
+                </LinearLayout>
+            </FrameLayout>
+        </LinearLayout>
+
+        <!-- Add Files FAB -->
+        <LinearLayout
+            android:id="@+id/fabAddPrivate"
+            android:layout_width="wrap_content"
+            android:layout_height="52dp"
+            android:layout_gravity="bottom|end"
+            android:layout_marginEnd="20dp"
+            android:layout_marginBottom="24dp"
+            android:background="@drawable/bg_private_fab"
+            android:clickable="true"
+            android:elevation="6dp"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingHorizontal="20dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="+ Add Files"
+                android:textColor="#FFFFFF"
+                android:textSize="14.5sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </FrameLayout>
+</FrameLayout>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+
+    <!-- Soft warm background glow -->
+    <path
+        android:fillColor="#FFF7ED"
+        android:pathData="M48,10 A38,38 0 1,1 47.99,10 Z" />
+
+    <!-- Tilted Envelope Group -->
+    <group
+        android:pivotX="48"
+        android:pivotY="50"
+        android:rotation="-10">
+
+        <!-- Envelope Back -->
+        <path
+            android:fillColor="#F59E0B"
+            android:pathData="M18,34 L78,34 C81.3,34 84,36.7 84,40 L84,70 C84,73.3 81.3,76 78,76 L18,76 C14.7,76 12,73.3 12,70 L12,40 C12,36.7 14.7,34 18,34 Z" />
+
+        <!-- Top Open Flap -->
+        <path
+            android:fillColor="#D97706"
+            android:pathData="M14,36 L48,18 L82,36 Z" />
+
+        <!-- White Invitation Letter Peeking Out -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M24,25 L72,25 C73.7,25 75,26.3 75,28 L75,54 L21,54 L21,28 C21,26.3 22.3,25 24,25 Z" />
+
+        <!-- Letter Lines -->
+        <path
+            android:fillColor="#CBD5E1"
+            android:pathData="M29,33 L58,33 C59.1,33 60,33.9 60,35 C60,36.1 59.1,37 58,37 L29,37 C27.9,37 27,36.1 27,35 C27,33.9 27.9,33 29,33 Z" />
+        <path
+            android:fillColor="#E2E8F0"
+            android:pathData="M29,41 L50,41 C51.1,41 52,41.9 52,43 C52,44.1 51.1,45 50,45 L29,45 C27.9,45 27,44.1 27,43 C27,41.9 27.9,41 29,41 Z" />
+
+        <!-- Front Envelope Left/Right Flaps -->
+        <path
+            android:fillColor="#FBBF24"
+            android:pathData="M12,40 L48,58 L12,72 Z" />
+        <path
+            android:fillColor="#FBBF24"
+            android:pathData="M84,40 L48,58 L84,72 Z" />
+
+        <!-- Front Envelope Bottom Flap -->
+        <path
+            android:fillColor="#FCD34D"
+            android:pathData="M14,74 L48,54 L82,74 C80.5,75.4 79.3,76 78,76 L18,76 C16.7,76 15.5,75.4 14,74 Z" />
+    </group>
+</vector>

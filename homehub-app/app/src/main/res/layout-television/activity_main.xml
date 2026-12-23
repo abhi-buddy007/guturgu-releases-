@@ -1,0 +1,614 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_dark"
+    android:orientation="horizontal">
+
+    <!-- Netflix / Plex Style Left Navigation Rail -->
+    <LinearLayout
+        android:id="@+id/tvLeftRail"
+        android:layout_width="225dp"
+        android:layout_height="match_parent"
+        android:background="#0B0F1A"
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingTop="24dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="24dp">
+
+        <!-- Brand + Server Status -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="8dp"
+            android:paddingBottom="20dp">
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                app:cardBackgroundColor="#0D1020"
+                app:cardCornerRadius="10dp"
+                app:cardElevation="2dp">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/new_logo" />
+            </androidx.cardview.widget.CardView>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvAppHeaderTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="GuturGu TV"
+                    android:textColor="@color/text_main"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvRailServerName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="Client Viewer"
+                    android:textColor="?attr/modePrimaryLight"
+                    android:textSize="11.5sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Rail: Media -->
+        <LinearLayout
+            android:id="@+id/tvRailMedia"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginBottom="6dp"
+            android:background="@drawable/bg_tv_rail_item"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:nextFocusDown="@id/tvRailFiles"
+            android:nextFocusRight="@id/recyclerView"
+            android:orientation="horizontal"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@drawable/ic_media_gallery"
+                app:tint="@color/text_main" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:text="Media"
+                android:textColor="@color/text_main"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Rail: Files -->
+        <LinearLayout
+            android:id="@+id/tvRailFiles"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginBottom="6dp"
+            android:background="@drawable/bg_tv_rail_item"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:nextFocusDown="@id/tvRailSearch"
+            android:nextFocusRight="@id/recyclerView"
+            android:nextFocusUp="@id/tvRailMedia"
+            android:orientation="horizontal"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@drawable/ic_apple_folder"
+                app:tint="@color/text_main" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:text="Files"
+                android:textColor="@color/text_main"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Rail: Search -->
+        <LinearLayout
+            android:id="@+id/tvRailSearch"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginBottom="6dp"
+            android:background="@drawable/bg_tv_rail_item"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:nextFocusDown="@id/tvRailConnect"
+            android:nextFocusRight="@id/recyclerView"
+            android:nextFocusUp="@id/tvRailFiles"
+            android:orientation="horizontal"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@drawable/ic_search"
+                app:tint="@color/text_main" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:text="Search"
+                android:textColor="@color/text_main"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Rail: Connect / Server -->
+        <LinearLayout
+            android:id="@+id/tvRailConnect"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginBottom="6dp"
+            android:background="@drawable/bg_tv_rail_item"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:nextFocusDown="@id/tvRailSettings"
+            android:nextFocusRight="@id/recyclerView"
+            android:nextFocusUp="@id/tvRailSearch"
+            android:orientation="horizontal"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@drawable/ic_apple_wifi"
+                app:tint="@color/text_main" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:text="Server"
+                android:textColor="@color/text_main"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <!-- Rail: Settings -->
+        <LinearLayout
+            android:id="@+id/tvRailSettings"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:background="@drawable/bg_tv_rail_item"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:nextFocusRight="@id/recyclerView"
+            android:nextFocusUp="@id/tvRailConnect"
+            android:orientation="horizontal"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@drawable/ic_settings"
+                app:tint="@color/text_main" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:text="Settings"
+                android:textColor="@color/text_main"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Right Content Area -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:orientation="vertical"
+        android:paddingStart="24dp"
+        android:paddingTop="18dp"
+        android:paddingEnd="28dp"
+        android:paddingBottom="16dp">
+
+        <!-- Top Bar with Category Tabs (Media Filter) & Server Pill -->
+        <LinearLayout
+            android:id="@+id/topHeaderBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingBottom="10dp">
+
+            <HorizontalScrollView
+                android:id="@+id/categoryTabs"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/tabAll"
+                        android:layout_width="wrap_content"
+                        android:layout_height="40dp"
+                        android:layout_marginEnd="10dp"
+                        android:background="@drawable/bg_tv_rail_item"
+                        android:focusable="true"
+                        android:minWidth="0dp"
+                        android:minHeight="0dp"
+                        android:paddingStart="18dp"
+                        android:paddingEnd="18dp"
+                        android:text="All Media"
+                        android:textAllCaps="false"
+                        android:textColor="@color/text_main"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <Button
+                        android:id="@+id/tabVideos"
+                        android:layout_width="wrap_content"
+                        android:layout_height="40dp"
+                        android:layout_marginEnd="10dp"
+                        android:background="@drawable/bg_tv_rail_item"
+                        android:focusable="true"
+                        android:minWidth="0dp"
+                        android:minHeight="0dp"
+                        android:paddingStart="18dp"
+                        android:paddingEnd="18dp"
+                        android:text="Videos"
+                        android:textAllCaps="false"
+                        android:textColor="@color/text_main"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <Button
+                        android:id="@+id/tabPhotos"
+                        android:layout_width="wrap_content"
+                        android:layout_height="40dp"
+                        android:layout_marginEnd="10dp"
+                        android:background="@drawable/bg_tv_rail_item"
+                        android:focusable="true"
+                        android:minWidth="0dp"
+                        android:minHeight="0dp"
+                        android:paddingStart="18dp"
+                        android:paddingEnd="18dp"
+                        android:text="Photos"
+                        android:textAllCaps="false"
+                        android:textColor="@color/text_main"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <!-- Hidden non-viewer tabs -->
+                    <Button
+                        android:id="@+id/tabMusic"
+                        android:layout_width="1dp"
+                        android:layout_height="1dp"
+                        android:visibility="gone" />
+
+                    <Button
+                        android:id="@+id/tabApks"
+                        android:layout_width="1dp"
+                        android:layout_height="1dp"
+                        android:visibility="gone" />
+
+                    <Button
+                        android:id="@+id/tabDocs"
+                        android:layout_width="1dp"
+                        android:layout_height="1dp"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <TextView
+                android:id="@+id/tvHeaderModeBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_tools_pill"
+                android:clickable="false"
+                android:focusable="false"
+                android:paddingStart="14dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="14dp"
+                android:paddingBottom="6dp"
+                android:text="Connected"
+                android:textColor="?attr/modePrimaryLight"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <ImageButton
+                android:id="@+id/btnTopRefresh"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="10dp"
+                android:background="@drawable/bg_tv_rail_item"
+                android:contentDescription="Refresh"
+                android:focusable="true"
+                android:padding="8dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_refresh" />
+        </LinearLayout>
+
+        <!-- Reconnect Banner -->
+        <TextView
+            android:id="@+id/reconnectBanner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/card_item_bg"
+            android:padding="12dp"
+            android:text="Host server se dubara connect ho raha hai..."
+            android:textColor="@color/status_red"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <!-- Continue Watching OTT Horizontal Row (TV Only) -->
+        <LinearLayout
+            android:id="@+id/tvContinueWatchingSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:orientation="vertical"
+            android:paddingBottom="10dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:text="Continue Watching"
+                android:textColor="@color/text_main"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/tvContinueWatchingRecycler"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:padding="4dp" />
+        </LinearLayout>
+
+        <!-- Main Content Grid -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipChildren="false"
+            android:clipToPadding="false">
+
+            <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+                android:id="@+id/swipeRefreshLayout"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/recyclerView"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
+                    android:padding="6dp" />
+            </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+            <!-- Loading State -->
+            <LinearLayout
+                android:id="@+id/loadingLayout"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <ProgressBar
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:indeterminateTint="?attr/modePrimaryLight" />
+
+                <TextView
+                    android:id="@+id/loadingMsg"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="Loading media..."
+                    android:textColor="@color/text_main"
+                    android:textSize="16sp" />
+            </LinearLayout>
+
+            <!-- Disconnected State -->
+            <LinearLayout
+                android:id="@+id/clientDisconnectedCard"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="32dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="📡 Server Connected Nahi Hai"
+                    android:textColor="@color/text_main"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Same Wi-Fi par phone ya PC se connect karne ke liye neeche OK dabayein"
+                    android:textColor="@color/text_muted"
+                    android:textSize="15sp" />
+
+                <Button
+                    android:id="@+id/btnClientOpenConnect"
+                    android:layout_width="wrap_content"
+                    android:layout_height="52dp"
+                    android:layout_marginTop="20dp"
+                    android:background="@drawable/bg_action_btn_primary"
+                    android:focusable="true"
+                    android:paddingStart="28dp"
+                    android:paddingEnd="28dp"
+                    android:text="Connect to Server"
+                    android:textAllCaps="false"
+                    android:textColor="#FFFFFF"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/hintText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="4dp"
+            android:text="Use D-Pad arrows to browse • OK to play/view • Left for menu"
+            android:textColor="@color/text_muted"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <!-- Hidden Phone-Only Compatibility Views (Never visible or focusable on TV) -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone">
+
+        <LinearLayout android:id="@+id/statusPill" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <View android:id="@+id/statusDot" android:layout_width="1dp" android:layout_height="1dp" />
+            <TextView android:id="@+id/statusText" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </LinearLayout>
+        <Button android:id="@+id/btnTheme" android:layout_width="1dp" android:layout_height="1dp" />
+        <Button android:id="@+id/btnTransfersFab" android:layout_width="1dp" android:layout_height="1dp" />
+        <Button android:id="@+id/btnTransferUpload" android:layout_width="1dp" android:layout_height="1dp" />
+        <Button android:id="@+id/btnCloseTransfers" android:layout_width="1dp" android:layout_height="1dp" />
+        <EditText android:id="@+id/searchMedia" android:layout_width="1dp" android:layout_height="1dp" />
+        <ScrollView android:id="@+id/transferHistoryScroll" android:layout_width="1dp" android:layout_height="1dp" />
+        <LinearLayout android:id="@+id/transferHistoryList" android:layout_width="1dp" android:layout_height="1dp" />
+        <TextView android:id="@+id/transferHistoryEmpty" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <androidx.cardview.widget.CardView android:id="@+id/sessionCard" android:layout_width="1dp" android:layout_height="1dp" />
+        <LinearLayout android:id="@+id/sessionMiniBar" android:layout_width="1dp" android:layout_height="1dp" />
+        <TextView android:id="@+id/sessionMiniTimer" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <LinearLayout android:id="@+id/sessionExpandedContent" android:layout_width="1dp" android:layout_height="1dp" />
+        <TextView android:id="@+id/sessionModeLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <TextView android:id="@+id/sessionTimerText" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <ProgressBar android:id="@+id/sessionProgress" android:layout_width="1dp" android:layout_height="1dp" />
+        <TextView android:id="@+id/sessionInfoText" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <Button android:id="@+id/btnExtendSession" android:layout_width="1dp" android:layout_height="1dp" />
+        <Button android:id="@+id/btnStopSession" android:layout_width="1dp" android:layout_height="1dp" />
+        <LinearLayout android:id="@+id/clientTimerChip" android:layout_width="1dp" android:layout_height="1dp" />
+        <TextView android:id="@+id/clientTimerText" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <Button android:id="@+id/btnRequestExtend" android:layout_width="1dp" android:layout_height="1dp" />
+        <TextView android:id="@+id/tvHotspotInfo" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <TextView android:id="@+id/tvSessionPin" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <TextView android:id="@+id/tvHostIpHint" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <TextView android:id="@+id/tvSessionProfileBadge" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <TextView android:id="@+id/tvSessionServingAs" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <TextView android:id="@+id/tvSessionFolderSummary" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <TextView android:id="@+id/tvSessionAccessSummary" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <Button android:id="@+id/btnEditActiveProfile" android:layout_width="1dp" android:layout_height="1dp" />
+        <ImageView android:id="@+id/ivHostQr" android:layout_width="1dp" android:layout_height="1dp" />
+        <Button android:id="@+id/btnUploadFab" android:layout_width="1dp" android:layout_height="1dp" />
+        <View android:id="@+id/fabMenuBackdrop" android:layout_width="1dp" android:layout_height="1dp" />
+        <LinearLayout android:id="@+id/fabSpeedDialContainer" android:layout_width="1dp" android:layout_height="1dp" />
+        <LinearLayout android:id="@+id/fabActionScan" android:layout_width="1dp" android:layout_height="1dp" />
+        <LinearLayout android:id="@+id/fabActionNewFolder" android:layout_width="1dp" android:layout_height="1dp" />
+        <LinearLayout android:id="@+id/fabActionDownloadHistory" android:layout_width="1dp" android:layout_height="1dp" />
+        <LinearLayout android:id="@+id/fabActionUpload" android:layout_width="1dp" android:layout_height="1dp" />
+        <LinearLayout android:id="@+id/fabActionSwitchHost" android:layout_width="1dp" android:layout_height="1dp" />
+        <LinearLayout android:id="@+id/fabActionSwitchClient" android:layout_width="1dp" android:layout_height="1dp" />
+        <LinearLayout android:id="@+id/fabActionSwitchGuest" android:layout_width="1dp" android:layout_height="1dp" />
+        <ImageButton android:id="@+id/btnTopSearch" android:layout_width="1dp" android:layout_height="1dp" />
+        <LinearLayout android:id="@+id/btnTopTools" android:layout_width="1dp" android:layout_height="1dp" />
+        <LinearLayout android:id="@+id/searchBarRow" android:layout_width="1dp" android:layout_height="1dp" />
+        <Button android:id="@+id/btnCloseSearch" android:layout_width="1dp" android:layout_height="1dp" />
+        <LinearLayout android:id="@+id/bottomNavPill" android:layout_width="1dp" android:layout_height="1dp" />
+        <LinearLayout android:id="@+id/bottomNavTabsContainer" android:layout_width="1dp" android:layout_height="1dp" />
+        <LinearLayout android:id="@+id/navMedia" android:layout_width="1dp" android:layout_height="1dp" />
+        <LinearLayout android:id="@+id/navFiles" android:layout_width="1dp" android:layout_height="1dp" />
+        <LinearLayout android:id="@+id/navSettings" android:layout_width="1dp" android:layout_height="1dp" />
+        <LinearLayout android:id="@+id/navProfile" android:layout_width="1dp" android:layout_height="1dp" />
+        <ImageView android:id="@+id/ivNavMedia" android:layout_width="1dp" android:layout_height="1dp" />
+        <ImageView android:id="@+id/ivNavFiles" android:layout_width="1dp" android:layout_height="1dp" />
+        <ImageView android:id="@+id/ivNavSettings" android:layout_width="1dp" android:layout_height="1dp" />
+        <ImageView android:id="@+id/ivNavProfile" android:layout_width="1dp" android:layout_height="1dp" />
+        <TextView android:id="@+id/tvNavMedia" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <TextView android:id="@+id/tvNavFiles" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <TextView android:id="@+id/tvNavSettings" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <TextView android:id="@+id/tvNavProfile" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <LinearLayout android:id="@+id/shimmerLayout" android:layout_width="1dp" android:layout_height="1dp" />
+        <LinearLayout android:id="@+id/filesActionBar" android:layout_width="1dp" android:layout_height="1dp" />
+        <TextView android:id="@+id/tvSelectedFolderName" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <Button android:id="@+id/btnSelectFolder" android:layout_width="1dp" android:layout_height="1dp" />
+        <Button android:id="@+id/btnHostFolderWifi" android:layout_width="1dp" android:layout_height="1dp" />
+        <ScrollView android:id="@+id/hostDashboardScroll" android:layout_width="1dp" android:layout_height="1dp" />
+        <LinearLayout android:id="@+id/hostDashQrContainer" android:layout_width="1dp" android:layout_height="1dp" />
+        <TextView android:id="@+id/tvHostDashStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <ImageView android:id="@+id/ivHostDashQr" android:layout_width="1dp" android:layout_height="1dp" />
+        <TextView android:id="@+id/tvHostDashAddress" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <TextView android:id="@+id/tvHostDashPinCode" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <TextView android:id="@+id/tvHostDashPinTimer" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <Button android:id="@+id/btnHostDashToggle" android:layout_width="1dp" android:layout_height="1dp" />
+        <Button android:id="@+id/btnHostDashAddFolder" android:layout_width="1dp" android:layout_height="1dp" />
+        <LinearLayout android:id="@+id/hostDashFoldersList" android:layout_width="1dp" android:layout_height="1dp" />
+        <androidx.appcompat.widget.SwitchCompat android:id="@+id/switchHostPermRead" android:layout_width="1dp" android:layout_height="1dp" />
+        <androidx.appcompat.widget.SwitchCompat android:id="@+id/switchHostPermDownload" android:layout_width="1dp" android:layout_height="1dp" />
+        <androidx.appcompat.widget.SwitchCompat android:id="@+id/switchHostPermUpload" android:layout_width="1dp" android:layout_height="1dp" />
+        <androidx.appcompat.widget.SwitchCompat android:id="@+id/switchHostPermDelete" android:layout_width="1dp" android:layout_height="1dp" />
+        <HorizontalScrollView android:id="@+id/fileTypeTagsScroll" android:layout_width="1dp" android:layout_height="1dp" />
+        <LinearLayout android:id="@+id/fileTypeTagsContainer" android:layout_width="1dp" android:layout_height="1dp" />
+        <LinearLayout android:id="@+id/selectionActionBar" android:layout_width="1dp" android:layout_height="1dp" />
+        <TextView android:id="@+id/tvSelectionCount" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <Button android:id="@+id/btnDownloadZip" android:layout_width="1dp" android:layout_height="1dp" />
+        <Button android:id="@+id/btnCancelSelection" android:layout_width="1dp" android:layout_height="1dp" />
+        <Button android:id="@+id/btnSortFiles" android:layout_width="1dp" android:layout_height="1dp" />
+        <Button android:id="@+id/btnToggleFolders" android:layout_width="1dp" android:layout_height="1dp" />
+        <com.homehub.app.GooglePhotosFastScroller android:id="@+id/googlePhotosFastScroller" android:layout_width="1dp" android:layout_height="1dp" />
+    </LinearLayout>
+</LinearLayout>

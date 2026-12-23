@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.HomeHub" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/bg_dark</item>
+        <item name="android:textColorPrimary">@color/text_main</item>
+        <item name="android:textColorSecondary">@color/text_muted</item>
+        <item name="colorPrimary">@color/guest_primary</item>
+        <item name="colorAccent">@color/guest_primary</item>
+        <item name="android:colorAccent">@color/guest_primary</item>
+        <item name="modePrimary">@color/guest_primary</item>
+        <item name="modePrimaryLight">@color/guest_primary_light</item>
+        <item name="modePrimarySoftBg">@color/guest_soft_bg</item>
+        <item name="modePrimarySoftStroke">@color/guest_soft_stroke</item>
+        <item name="modeOnPrimary">#FFFFFF</item>
+        <item name="android:statusBarColor">@color/bg_dark</item>
+        <item name="android:navigationBarColor">@color/bg_dark</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+
+    <style name="Theme.HomeHub.Guest" parent="Theme.HomeHub" />
+
+    <style name="Theme.HomeHub.Host" parent="Theme.HomeHub">
+        <item name="colorPrimary">@color/host_primary</item>
+        <item name="colorAccent">@color/host_primary</item>
+        <item name="android:colorAccent">@color/host_primary</item>
+        <item name="modePrimary">@color/host_primary</item>
+        <item name="modePrimaryLight">@color/host_primary_light</item>
+        <item name="modePrimarySoftBg">@color/host_soft_bg</item>
+        <item name="modePrimarySoftStroke">@color/host_soft_stroke</item>
+        <item name="modeOnPrimary">#FFFFFF</item>
+    </style>
+
+    <style name="Theme.HomeHub.Client" parent="Theme.HomeHub">
+        <item name="colorPrimary">@color/client_primary</item>
+        <item name="colorAccent">@color/client_primary</item>
+        <item name="android:colorAccent">@color/client_primary</item>
+        <item name="modePrimary">@color/client_primary</item>
+        <item name="modePrimaryLight">@color/client_primary_light</item>
+        <item name="modePrimarySoftBg">@color/client_soft_bg</item>
+        <item name="modePrimarySoftStroke">@color/client_soft_stroke</item>
+        <item name="modeOnPrimary">#FFFFFF</item>
+    </style>
+
+    <style name="DialogScaleAnimation">
+        <item name="android:windowEnterAnimation">@anim/dialog_scale_in</item>
+        <item name="android:windowExitAnimation">@anim/dialog_scale_out</item>
+    </style>
+
+    <style name="Theme.HomeHub.Splash" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowBackground">@drawable/splash_window_bg</item>
+        <item name="android:statusBarColor">@color/splash_bg</item>
+        <item name="android:navigationBarColor">@color/splash_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>

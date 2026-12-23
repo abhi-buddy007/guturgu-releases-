@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="52dp"
+    android:height="52dp"
+    android:viewportWidth="52"
+    android:viewportHeight="52">
+    <!-- Gallery Frame -->
+    <path
+        android:fillColor="#8B5CF6"
+        android:pathData="M8,12 C8,9.8 9.8,8 12,8 L36,8 C38.2,8 40,9.8 40,12 L40,34 C40,36.2 38.2,38 36,38 L12,38 C9.8,38 8,36.2 8,34 Z" />
+    <path
+        android:fillColor="#1E1B4B"
+        android:pathData="M11.5,11.5 L36.5,11.5 L36.5,34.5 L11.5,34.5 Z" />
+    <!-- Sun & Mountains -->
+    <path
+        android:fillColor="#FBBF24"
+        android:pathData="M18,16 A3,3 0 1,1 17.99,16 Z" />
+    <path
+        android:fillColor="#C4B5FD"
+        android:pathData="M12,34 L20,23 L26,30 L30,25 L36,34 Z" />
+    <!-- Magnifying Glass -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M35,28 A7,7 0 1,0 35,42 A7,7 0 1,0 35,28 Z" />
+    <path
+        android:fillColor="#312E81"
+        android:pathData="M35,30.5 A4.5,4.5 0 1,0 35,39.5 A4.5,4.5 0 1,0 35,30.5 Z" />
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:pathData="M40.5,40.5 L45.5,45.5" />
+</vector>

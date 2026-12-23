@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="52dp"
+    android:height="52dp"
+    android:viewportWidth="52"
+    android:viewportHeight="52">
+    <!-- Wrench -->
+    <path
+        android:fillColor="#E2E8F0"
+        android:pathData="M36,10 C32.5,10 29.8,12.7 29.8,16.2 C29.8,17.1 30,18 30.3,18.8 L14.5,34.6 C13.5,35.6 13.5,37.2 14.5,38.2 C15.5,39.2 17.1,39.2 18.1,38.2 L33.9,22.4 C34.7,22.7 35.6,22.9 36.5,22.9 C40,22.9 42.7,20.2 42.7,16.7 C42.7,15.6 42.4,14.6 41.9,13.7 L37.8,17.8 L34.6,14.6 L38.7,10.5 C37.9,10.2 37,10 36,10 Z" />
+    <!-- Screwdriver Handle (Amber/Orange) -->
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M11,13 L15,9 L26,20 L22,24 Z" />
+    <path
+        android:strokeColor="#CBD5E1"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:pathData="M24,22 L39,37" />
+    <path
+        android:fillColor="#FBBF24"
+        android:pathData="M37,35 L42,40 L40,42 L35,37 Z" />
+</vector>
