@@ -713,20 +713,26 @@ class PlayerActivity : AppCompatActivity() {
                 android.text.format.Formatter.formatShortFileSize(this@PlayerActivity, sizeBytes)
             } else ""
 
-            if (sizeBytes in 1L..maxQuickOptimizeBytes) {
+            val isHttpStream = videoUrl.startsWith("http://", ignoreCase = true) ||
+                videoUrl.startsWith("https://", ignoreCase = true)
+            val canOptimize = isLocalFile || isHttpStream
+
+            if (sizeBytes in 1L..maxQuickOptimizeBytes && canOptimize) {
                 IosDialogHelper.show(
                     context = this@PlayerActivity,
                     title = "4K Not Supported",
-                    message = if (isLocalFile) {
-                        "This device does not support 4K video playback.\n\nThis file is under 500 MB ($formattedSize). Would you like to optimize it to 1080p?"
-                    } else {
-                        "This device does not support 4K video playback.\n\nThis file is under 500 MB ($formattedSize). You can optimize it to 1080p on your Host device for smooth playback."
-                    },
-                    positiveText = if (isLocalFile) "Optimize to 1080p" else "OK",
-                    negativeText = if (isLocalFile) "Cancel" else null,
+                    message = "This device does not support 4K video playback.\n\nThis file is under 500 MB ($formattedSize). Would you like to optimize it to 1080p?",
+                    positiveText = "Optimize to 1080p",
+                    negativeText = "Cancel",
                     iconRes = R.drawable.ic_apple_play,
                     cancelable = false,
                     onPositive = {
+                        optCancelledOrStarted = false
+                        optLoadingOverlay?.visibility = View.VISIBLE
+                        tvOptLoadingTitle?.text = "Optimizing 4K → 1080p"
+                        tvOptLoadingSub?.text = videoTitle
+                        pbOptLoading?.isIndeterminate = true
+                        tvOptLoadingPct?.text = "Preparing…"
                         if (isLocalFile) {
                             val id = com.homehub.app.VideoOptimizer.identityOf(
                                 Uri.parse(videoUrl),
@@ -738,13 +744,15 @@ class PlayerActivity : AppCompatActivity() {
                                 this@PlayerActivity,
                                 listOf(com.homehub.app.VideoOptimizer.VideoCandidate(id))
                             )
-                            Toast.makeText(
-                                this@PlayerActivity,
-                                "Optimizing to 1080p in the background...",
-                                Toast.LENGTH_LONG
-                            ).show()
+                            pollLocalOptimizeProgress(id)
+                        } else {
+                            val u = Uri.parse(videoUrl)
+                            val portPart = if (u.port > 0) ":${u.port}" else ""
+                            val baseUrl = "${u.scheme}://${u.host}$portPart"
+                            val rawFile = videoTitle.ifBlank { Uri.decode(u.lastPathSegment.orEmpty()) }
+                            val encFile = Uri.encode(rawFile)
+                            pollOptimizeStatus(baseUrl, encFile, videoTitle, isFirstCheck = true)
                         }
-                        finish()
                     },
                     onNegative = { finish() }
                 )
@@ -792,11 +800,46 @@ class PlayerActivity : AppCompatActivity() {
     }
     private var activeOptimizeCall: Call? = null
 
+    private fun pollLocalOptimizeProgress(identity: com.homehub.app.VideoOptimizer.VideoIdentity) {
+        if (optCancelledOrStarted || isFinishing || isDestroyed) return
+        val optimizedFile = com.homehub.app.VideoOptimizer.getOptimizedFile(this, identity)
+        if (optimizedFile != null && optimizedFile.exists() && optimizedFile.length() > 0L) {
+            videoUrl = Uri.fromFile(optimizedFile).toString()
+            baseVideoUrl = videoUrl
+            launchPlaybackFromOptimizeOverlay()
+            return
+        }
+        val state = com.homehub.app.VideoOptimizer.currentProgressState
+        if (state != null && state.activeFileName == identity.fileName) {
+            val pct = state.progressPercent
+            optLoadingOverlay?.visibility = View.VISIBLE
+            tvOptLoadingTitle?.text = "Optimizing 4K → 1080p"
+            tvOptLoadingSub?.text = identity.fileName
+            pbOptLoading?.isIndeterminate = pct < 0
+            if (pct >= 0) {
+                pbOptLoading?.progress = pct.coerceIn(0, 100)
+                tvOptLoadingPct?.text = "$pct%"
+            } else {
+                tvOptLoadingPct?.text = "Preparing…"
+            }
+        } else if (state != null && state.pendingNames.contains(identity.fileName)) {
+            optLoadingOverlay?.visibility = View.VISIBLE
+            tvOptLoadingTitle?.text = "Queued for 1080p"
+            tvOptLoadingSub?.text = identity.fileName
+            pbOptLoading?.isIndeterminate = true
+            tvOptLoadingPct?.text = "Waiting…"
+        }
+        hideHandler.postDelayed({ pollLocalOptimizeProgress(identity) }, 600L)
+    }
+
     private fun pollOptimizeStatus(baseUrl: String, encFile: String, displayName: String, isFirstCheck: Boolean) {
         if (optCancelledOrStarted || isFinishing || isDestroyed) return
         val startParam = if (isFirstCheck) "&start=1" else ""
         val url = "$baseUrl/api/optimize-status?file=$encFile$startParam"
-        val req = Request.Builder().url(url).get().build()
+        val pin = ClientSessionManager.pin.orEmpty()
+        val reqBuilder = Request.Builder().url(url).get()
+        if (pin.isNotBlank()) reqBuilder.header("X-Session-Pin", pin)
+        val req = reqBuilder.build()
         activeOptimizeCall?.cancel()
         val call = optimizePollClient.newCall(req)
         activeOptimizeCall = call
