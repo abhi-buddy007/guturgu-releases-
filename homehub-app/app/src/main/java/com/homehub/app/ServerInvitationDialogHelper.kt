@@ -39,6 +39,7 @@ object ServerInvitationDialogHelper {
 
         val backdrop = view.findViewById<View>(R.id.invitationRootBackdrop)
         val card = view.findViewById<View>(R.id.invitationCard)
+        val ivEnvelope = view.findViewById<android.widget.ImageView>(R.id.ivInvitationEnvelope)
         val tvTitle = view.findViewById<TextView>(R.id.tvInvitationTitle)
         val tvSubtitle = view.findViewById<TextView>(R.id.tvInvitationSubtitle)
         val tvHostMeta = view.findViewById<TextView>(R.id.tvInvitationHostMeta)
@@ -48,9 +49,18 @@ object ServerInvitationDialogHelper {
         val btnScanQr = view.findViewById<Button>(R.id.btnInvitationScanQr)
         val btnClose = view.findViewById<TextView>(R.id.btnInvitationClose)
 
+        val validAvatarRes = server.avatarId
+            .takeIf { it in ProfileSetupActivity.AVATAR_RES_LIST.indices }
+            ?.let { ProfileSetupActivity.AVATAR_RES_LIST[it] }
+        if (validAvatarRes != null) {
+            ivEnvelope?.setImageResource(validAvatarRes)
+        } else {
+            ivEnvelope?.setImageResource(R.drawable.ic_invitation_envelope)
+        }
+        val displayName = server.name.trim().ifBlank { "Gutur Gu Server" }
         tvTitle.text = "New Server Found"
-        tvSubtitle.text = "${server.name} is sharing files on this network.\nEnter PIN to connect or scan the Host QR code."
-        tvHostMeta.text = "${server.ip}:${server.port}"
+        tvSubtitle.text = "$displayName is sharing files on this network.\nEnter PIN to connect or scan the Host QR code."
+        tvHostMeta.visibility = View.GONE
 
         val submitPin = {
             val pin = etPin.text.toString().trim().uppercase()

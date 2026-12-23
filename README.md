@@ -24,7 +24,7 @@
 
 | Channel | Version | Architecture | Link |
 | :--- | :--- | :--- | :--- |
-| **Stable** | `v1.0.68` | `arm64-v8a` / `armeabi-v7a` | [GitHub Release (`latest`)](https://github.com/abhi-buddy007/guturgu-releases-/releases/tag/latest) |
+| **Stable** | `v1.0.69` | `arm64-v8a` (~14.7 MB) / `armeabi-v7a` (~14.3 MB) | [GitHub Release (`latest`)](https://github.com/abhi-buddy007/guturgu-releases-/releases/tag/latest) |
 | **Beta** | `v1.0.80-beta` | `arm64-v8a` (~14.7 MB) / `armeabi-v7a` (~14.3 MB) | [GitHub Release (`beta`)](https://github.com/abhi-buddy007/guturgu-releases-/releases/tag/beta) |
 | **Website** | Latest | Direct Downloads & Guides | [guturguapp.blogspot.com](https://guturguapp.blogspot.com/p/gutur-gu.html) |
 | **Obtainium** | Auto-Update | GitHub Releases | [Add to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/abhi-buddy007/guturgu-releases-) |

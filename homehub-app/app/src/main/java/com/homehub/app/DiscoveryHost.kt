@@ -1,5 +1,6 @@
 package com.homehub.app
 
+import android.content.Context
 import java.net.DatagramPacket
 import java.net.DatagramSocket
 import java.net.Inet4Address
@@ -12,7 +13,10 @@ import kotlin.concurrent.thread
  * Works reliably inside Android Wi-Fi Hotspot (ap0 / swlan0 / wlan1) AND router Wi-Fi,
  * without relying on NsdManager/mDNS which fails on hotspot interfaces.
  */
-class DiscoveryHost(private val httpPort: Int) {
+class DiscoveryHost(
+    private val httpPort: Int,
+    private val context: Context? = null
+) {
     private var socket: DatagramSocket? = null
     @Volatile private var running = false
     private var workerThread: Thread? = null
@@ -54,13 +58,23 @@ class DiscoveryHost(private val httpPort: Int) {
             var announceSocket: DatagramSocket? = null
             try {
                 announceSocket = DatagramSocket().apply { broadcast = true }
-                val rawName = android.os.Build.MODEL?.replace("|", " ")?.trim().orEmpty()
-                val hostName = if (rawName.isNotBlank()) rawName else "GuturGu Host"
                 while (running) {
                     try {
                         val hostIp = getHostIp()
                         if (!hostIp.isNullOrBlank()) {
-                            val payload = "GUTURGU_ONLINE|$hostName|$hostIp|$httpPort"
+                            val profileName = context?.let { ProfileSetupActivity.getUserName(it) }
+                                ?.replace("|", " ")?.replace("\n", " ")?.replace("\r", " ")
+                                ?.trim()?.take(30).orEmpty()
+                            val avatarId = if (context != null && profileName.isNotBlank()) {
+                                ProfileSetupActivity.getAvatarIndex(context)
+                            } else -1
+                            val rawFallback = android.os.Build.MODEL?.replace("|", " ")?.trim().orEmpty()
+                            val hostName = when {
+                                profileName.isNotBlank() -> profileName
+                                rawFallback.isNotBlank() -> rawFallback
+                                else -> "Gutur Gu Host"
+                            }
+                            val payload = "GUTURGU_ONLINE|$hostName|$hostIp|$httpPort|$avatarId"
                             val bytes = payload.toByteArray(Charsets.UTF_8)
                             val targets = linkedSetOf<InetAddress>()
                             runCatching { targets.add(InetAddress.getByName("255.255.255.255")) }

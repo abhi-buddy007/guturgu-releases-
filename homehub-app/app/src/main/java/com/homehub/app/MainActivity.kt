@@ -412,12 +412,17 @@ class MainActivity : AppCompatActivity() {
     }
 
     private var pendingShareAction = PendingShareAction.NONE
+    private var pendingServerStart: (() -> Unit)? = null
 
     private val profileSetupLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         val action = pendingShareAction
+        val serverStart = pendingServerStart
         pendingShareAction = PendingShareAction.NONE
+        pendingServerStart = null
         if (result.resultCode == RESULT_OK) {
-            if (action == PendingShareAction.QUICK_SHARE) {
+            if (serverStart != null) {
+                serverStart.invoke()
+            } else if (action == PendingShareAction.QUICK_SHARE) {
                 startActivity(Intent(this, com.homehub.app.feature.quickshare.QuickShareActivity::class.java))
             }
         }
@@ -2905,6 +2910,11 @@ class MainActivity : AppCompatActivity() {
             selectBottomNav("files", animate = true)
             applyFilter(scrollToTop = true)
             selectSafFolderLauncher.launch(null)
+            return
+        }
+        if (!ProfileSetupActivity.hasProfile(this)) {
+            pendingServerStart = { toggleHostSelectedFolder(bypassGuestCheck = true) }
+            profileSetupLauncher.launch(Intent(this, ProfileSetupActivity::class.java))
             return
         }
         val intent = Intent(this, PhoneServerService::class.java).apply {
@@ -5923,6 +5933,11 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun launchPhoneServerService(treeUri: String, currentIp: String, mode: String, durationMs: Long, idleMs: Long) {
+        if (!ProfileSetupActivity.hasProfile(this)) {
+            pendingServerStart = { launchPhoneServerService(treeUri, currentIp, mode, durationMs, idleMs) }
+            profileSetupLauncher.launch(Intent(this, ProfileSetupActivity::class.java))
+            return
+        }
         val activeProfileId = ProfileDatabase(this).getHostProfiles().firstOrNull()?.id ?: 0L
         val intent = Intent(this, PhoneServerService::class.java).apply {
             action = PhoneServerService.ACTION_START

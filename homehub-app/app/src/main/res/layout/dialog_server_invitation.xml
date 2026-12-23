@@ -71,8 +71,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
+                android:ellipsize="end"
                 android:gravity="center"
                 android:lineSpacingExtra="3dp"
+                android:maxLines="3"
                 android:text="Host server is online on your Wi-Fi.\nEnter PIN to connect or scan the Host QR code."
                 android:textColor="#6B7280"
                 android:textSize="13.5sp" />
@@ -90,7 +92,8 @@
                 android:text="192.168.43.1:8080"
                 android:textColor="?attr/modePrimary"
                 android:textSize="11.5sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                android:visibility="gone" />
 
             <EditText
                 android:id="@+id/etInvitationPin"

@@ -22,7 +22,8 @@ object ServerInvitationWatcher {
     data class DiscoveredServer(
         val name: String,
         val ip: String,
-        val port: Int
+        val port: Int,
+        val avatarId: Int = -1
     )
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -92,10 +93,11 @@ object ServerInvitationWatcher {
                         if (msg.startsWith("GUTURGU_ONLINE|")) {
                             val parts = msg.split("|")
                             if (parts.size >= 4) {
-                                val name = parts[1].ifBlank { "Nearby Host" }
+                                val name = parts[1].trim().ifBlank { "Gutur Gu Server" }
                                 val ip = parts[2].trim()
                                 val port = parts[3].trim().toIntOrNull() ?: 8080
-                                tryNotify(DiscoveredServer(name, ip, port))
+                                val avatarId = parts.getOrNull(4)?.trim()?.toIntOrNull() ?: -1
+                                tryNotify(DiscoveredServer(name, ip, port, avatarId))
                             }
                         }
                     } catch (_: SocketTimeoutException) {

@@ -173,7 +173,7 @@ class PhoneServerService : Service() {
         }
 
         server = PhoneHttpServer(this, port, uri).apply { start() }
-        discoveryHost = DiscoveryHost(port).apply { start() }
+        discoveryHost = DiscoveryHost(port, this).apply { start() }
         isRunning = true
 
         VideoOptimizer.onStatusChanged = {

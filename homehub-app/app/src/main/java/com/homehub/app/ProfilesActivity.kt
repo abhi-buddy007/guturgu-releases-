@@ -182,10 +182,26 @@ class ProfilesActivity : AppCompatActivity() {
         }
     }
 
+    private var pendingStartProfile: HostProfile? = null
+    private val profileSetupLauncher = registerForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        val profile = pendingStartProfile
+        pendingStartProfile = null
+        if (result.resultCode == RESULT_OK && profile != null) {
+            startHostFromProfile(profile)
+        }
+    }
+
     private fun startHostFromProfile(profile: HostProfile) {
         if (profile.folders.isEmpty()) {
             Toast.makeText(this, "Add at least one folder to this profile", Toast.LENGTH_SHORT).show()
             showHostProfileEditor(profile)
+            return
+        }
+        if (!ProfileSetupActivity.hasProfile(this)) {
+            pendingStartProfile = profile
+            profileSetupLauncher.launch(Intent(this, ProfileSetupActivity::class.java))
             return
         }
         val intent = Intent(this, PhoneServerService::class.java).apply {
