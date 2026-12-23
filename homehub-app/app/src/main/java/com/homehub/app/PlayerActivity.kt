@@ -871,16 +871,34 @@ class PlayerActivity : AppCompatActivity() {
             .setBackBuffer(15_000, true)
             .build()
 
-        val extractorsFactory = androidx.media3.extractor.DefaultExtractorsFactory()
+        val pin = ClientSessionManager.pin.orEmpty()
+        val authHeaders = if (pin.isNotBlank()) mapOf("X-Session-Pin" to pin) else emptyMap()
+        val baseExtractorsFactory = androidx.media3.extractor.DefaultExtractorsFactory()
             .setConstantBitrateSeekingEnabled(true)
+        val extractorsFactory = androidx.media3.extractor.ExtractorsFactory {
+            val baseList = baseExtractorsFactory.createExtractors()
+            Array(baseList.size) { idx ->
+                val ext = baseList[idx]
+                if (ext.underlyingImplementation is androidx.media3.extractor.mkv.MatroskaExtractor) {
+                    SeekableMatroskaExtractorWrapper(
+                        delegate = ext,
+                        context = this,
+                        mediaUri = Uri.parse(videoUrl),
+                        httpClient = playbackHttpClient,
+                        httpHeaders = authHeaders
+                    )
+                } else {
+                    ext
+                }
+            }
+        }
 
         val httpFactory = androidx.media3.datasource.DefaultHttpDataSource.Factory()
             .setAllowCrossProtocolRedirects(true)
             .setConnectTimeoutMs(8_000)
             .setReadTimeoutMs(15_000)
-        val pin = ClientSessionManager.pin.orEmpty()
-        if (pin.isNotBlank()) {
-            httpFactory.setDefaultRequestProperties(mapOf("X-Session-Pin" to pin))
+        if (authHeaders.isNotEmpty()) {
+            httpFactory.setDefaultRequestProperties(authHeaders)
         }
         val dataSourceFactory = androidx.media3.datasource.DefaultDataSource.Factory(this, httpFactory)
 

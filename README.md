@@ -30,7 +30,7 @@ Pre-built APK releases are published in the [Releases](https://github.com/abhi-b
 
 ### Prerequisites
 - Android Studio or JDK 21 (`JAVA_HOME` pointing to a JDK that includes `jlink`)
-- Android SDK (`compileSdk = 35`, `minSdk = 23`)
+- Android SDK (`compileSdk = 36`, `minSdk = 23`)
 
 ### Build Commands
 ```bash
@@ -41,8 +41,6 @@ Pre-built APK releases are published in the [Releases](https://github.com/abhi-b
 ./gradlew :app:assemblePhoneRelease -Pabi=arm64-v8a
 ./gradlew :app:assembleTvRelease -Pabi=armeabi-v7a
 ```
-
-> **Note:** Signing keys (`*.jks`), `keystore.properties`, `local.properties`, and personal API tokens are intentionally excluded from this repository. Configure your own `keystore.properties` to sign release builds.
 
 ---
 
